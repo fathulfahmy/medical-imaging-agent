@@ -1,0 +1,11 @@
+services:
+  server:
+    build:
+      context: ./backend
+    container_name: local-ai-agents-backend
+    ports:
+      - ${BACKEND_PORT}:8000
+    restart: unless-stopped
+    env_file:
+      - .env
+    network_mode: host
